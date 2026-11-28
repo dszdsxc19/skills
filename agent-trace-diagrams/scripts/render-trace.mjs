@@ -334,56 +334,91 @@ function drawWaterfall(trace, peak, view) {
   return { parts, bottom: cursor };
 }
 
-function drawBreakdown(totals, method, top, hasWaterfall) {
+function drawStackedBreakdown(items, total, top) {
   const { left, right } = layout;
+  const parts = ['<g aria-hidden="true">'];
+  let x = left;
+  for (const [type, ms] of items) {
+    const width = (right - left) * (ms / total);
+    parts.push(rect(x, top + 54, width, 11, types[type][1]));
+    if (x !== left) parts.push(`<line x1="${x}" y1="${top + 54}" x2="${x}" y2="${top + 65}" stroke="#fff" stroke-width="2"/>`);
+    x += width;
+  }
+  parts.push('</g>');
+  items.forEach(([type, ms], index) => {
+    const [label, color] = types[type];
+    const labelX = left + (index % 5) * 205;
+    const y = top + 100 + Math.floor(index / 5) * 29;
+    parts.push(
+      `<g data-latency-type="${type}" data-ms="${ms}">`,
+      rect(labelX, y - 11, 11, 11, color, 2),
+      `<text x="${labelX + 21}" y="${y}" class="breakdown-label">${label}<tspan dx="8" class="caption">${escapeXml(duration(ms))}</tspan></text>`,
+      '</g>',
+    );
+  });
+  return { parts, bottom: top + 141 + Math.floor((items.length - 1) / 5) * 29 };
+}
+
+function drawDonutBreakdown(items, total, top, isWallClock) {
+  const row = 47;
+  const contentHeight = Math.max(248, 32 + items.length * row);
+  const centerX = 305;
+  const centerY = top + 70 + contentHeight / 2;
+  const headerY = centerY - (32 + items.length * row) / 2 + 12;
+  const anchorEnd = 'text-anchor="end"';
+  const anchorMiddle = 'text-anchor="middle"';
+  const parts = ['<g aria-hidden="true">'];
+  let offset = 0;
+  for (const [type, ms] of items) {
+    const share = ms / total;
+    parts.push(`<circle cx="${centerX}" cy="${centerY}" r="101" fill="none" stroke="${types[type][1]}" stroke-width="38" pathLength="1" stroke-dasharray="${share} ${1 - share}" stroke-dashoffset="${-offset}" transform="rotate(-90 ${centerX} ${centerY})"/>`);
+    offset += share;
+  }
+  const totalLabel = duration(total);
+  const totalAttributes = totalLabel.length > 9 ? `${anchorMiddle} textLength="144" lengthAdjust="spacingAndGlyphs"` : anchorMiddle;
+  parts.push(
+    '</g>',
+    text(centerX, centerY - 11, isWallClock ? 'TOTAL ELAPSED' : 'TOTAL EXCLUSIVE', 'metric-label', anchorMiddle),
+    text(centerX, centerY + 25, totalLabel, 'metric-value', totalAttributes),
+    text(575, headerY, 'CATEGORY', 'metric-label'),
+    text(951, headerY, 'DURATION', 'metric-label', anchorEnd),
+    text(1100, headerY, 'SHARE', 'metric-label', anchorEnd),
+    `<line x1="550" y1="${headerY + 12}" x2="1100" y2="${headerY + 12}" class="rule"/>`,
+  );
+  items.forEach(([type, ms], index) => {
+    const [label, color] = types[type];
+    const y = headerY + 40 + index * row;
+    const percentage = (ms / total) * 100;
+    parts.push(
+      `<g data-latency-type="${type}" data-ms="${ms}">`,
+      rect(550, y - 13, 13, 13, color, 2),
+      text(575, y, label, 'breakdown-label'),
+      text(951, y, duration(ms), 'duration', anchorEnd),
+      text(1100, y, percentage < 0.1 ? '<0.1%' : `${percentage.toFixed(1)}%`, 'duration', anchorEnd),
+      '</g>',
+    );
+  });
+  return { parts, bottom: top + 108 + contentHeight };
+}
+
+function drawBreakdown(totals, method, top, hasWaterfall) {
   const isWallClock = method === 'wall-clock';
   const items = Object.keys(types).filter(type => totals.get(type) > 0).map(type => [type, totals.get(type)]);
   const total = items.reduce((sum, [, ms]) => sum + ms, 0);
   if (!isWallClock) items.sort((left, right) => right[1] - left[1]);
-  const parts = [`<g data-breakdown="${method}" data-total-ms="${total}">`];
-  if (hasWaterfall) parts.push(text(left, top + 36, 'Latency breakdown', 'section-title'));
+  const parts = [`<g data-breakdown="${method}" data-total-ms="${total}" data-breakdown-shape="${hasWaterfall ? 'stacked' : 'donut'}">`];
+  if (hasWaterfall) parts.push(text(layout.left, top + 36, 'Latency breakdown', 'section-title'));
   const policy = isWallClock
     ? 'Wall-clock time · Parent spans exclude child time · Parallel time counted once'
-    : `Aggregate exclusive time · ${duration(total)} total · Parallel spans counted independently`;
-  parts.push(text(hasWaterfall ? 275 : left, top + 35, policy, 'caption'));
+    : `${hasWaterfall ? `Aggregate exclusive time · ${duration(total)} total` : 'Exclusive span time'} · Parallel spans counted independently`;
+  parts.push(text(hasWaterfall ? 275 : layout.left, top + 35, policy, 'caption'));
   if (!items.length) {
-    parts.push(text(left, top + 66, 'No positive-duration intervals in this trace.', 'caption'), '</g>');
+    parts.push(text(layout.left, top + 66, 'No positive-duration intervals in this trace.', 'caption'), '</g>');
     return { parts, bottom: top + 104 };
   }
-  if (isWallClock) {
-    let x = left;
-    for (const [type, ms] of items) {
-      const width = (right - left) * (ms / total);
-      parts.push(rect(x, top + 54, width, 11, types[type][1]));
-      if (x !== left) parts.push(`<line x1="${x}" y1="${top + 54}" x2="${x}" y2="${top + 65}" stroke="#fff" stroke-width="2"/>`);
-      x += width;
-    }
-  }
-  items.forEach(([type, ms], index) => {
-    const [label, color] = types[type];
-    const y = top + (isWallClock ? 100 + Math.floor(index / 5) * 29 : 67 + index * 29);
-    parts.push(`<g data-latency-type="${type}" data-ms="${ms}">`);
-    if (isWallClock) {
-      const x = left + (index % 5) * 205;
-      parts.push(
-        rect(x, y - 11, 11, 11, color, 2),
-        `<text x="${x + 21}" y="${y}" class="breakdown-label">${label}<tspan dx="8" class="caption">${escapeXml(duration(ms))}</tspan></text>`,
-      );
-    } else {
-      const share = ms / total;
-      parts.push(
-        text(left, y, label, 'breakdown-label'),
-        rect(240, y - 12, 700, 11, '#f2f3f0', 2),
-        rect(240, y - 12, share * 700, 11, color, 2),
-        text(1038, y, duration(ms), 'duration', 'text-anchor="end"'),
-        text(1122, y, `${(share * 100).toFixed(1)}%`, 'caption', 'text-anchor="end"'),
-      );
-    }
-    parts.push('</g>');
-  });
-  parts.push('</g>');
-  const bottom = top + (isWallClock ? 107 + Math.floor((items.length - 1) / 5) * 29 : 75 + (items.length - 1) * 29);
-  return { parts, bottom: bottom + 34 };
+  const chart = hasWaterfall ? drawStackedBreakdown(items, total, top) : drawDonutBreakdown(items, total, top, isWallClock);
+  parts.push(...chart.parts, '</g>');
+  return { parts, bottom: chart.bottom };
 }
 
 function main() {

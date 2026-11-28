@@ -8,9 +8,9 @@ description: 用 Agent、LLM、Tool、Workflow 的 Span 数据创作执行追踪
 ## 选图和版式
 
 - **Trace Waterfall** 用于定位慢步骤和观察并发。每个 Span 一行，横向起点和条长分别对应相对开始时间和耗时。缩进表示父子层级，状态用文字表达。
-- **Latency Breakdown** 用于解释耗时构成。可以放在瀑布图下方，也可以独立成图。图内标明计时口径，说明百分比采用的分母。
-- **分类版**是默认版式，沿用已确认的 Research Agent 图稿。按 Agent、LLM、Tool、Workflow 等类型分行，保留原树深度，突出最长的非根步骤，底部用堆叠条呈现去重后的墙钟时间。类型较多时只展示数据中实际出现的类别。
-- **树形分析版**把父 Span 与子 Span 连续排列，同级按开始时间排序。底部用排序后的横向条对比各类型的独占耗时，便于分析嵌套调用和每类工作量。用户指定拆分口径时，两种版式均可独立选择。
+- **Latency Breakdown** 用于解释耗时构成。独立展示时用环形图，中心写出该口径的合计，旁边直接列出类别、时长和占比。作为瀑布图底部摘要时用一条堆叠横条，沿用类别颜色并标出各类时长。瀑布图顶部已给出墙钟总耗时。
+- **分类版**是默认瀑布图版式，沿用已确认的 Research Agent 图稿。按 Agent、LLM、Tool、Workflow 等类型分行，保留原树深度，突出最长的非根步骤。只展示数据中实际出现的类别。
+- **树形分析版**把父 Span 与子 Span 连续排列，同级按开始时间排序，便于分析嵌套调用。两种瀑布图版式的底部都用堆叠横条，计时口径可单独指定。
 
 保持白底、黑灰字、低饱和类别色、细网格和留白。摘要采用一行数字，默认展示总耗时、Span 数、最长步骤和叶子 Span 峰值并发数。用暖棕色突出最长步骤，状态文字与时间条分别表达各自信息。图面信息应能直接读出，额外操作以导出为主。短 Trace 优先适配 16:9 和文档宽度，长 Trace 让画布随行数增长。
 
@@ -32,7 +32,7 @@ description: 用 Agent、LLM、Tool、Workflow 的 Span 数据创作执行追踪
 
 - **总耗时**取最早开始到最晚结束的时间差。最长步骤取最长的非根 Span，峰值并发仅统计同一时刻活跃的叶子 Span。
 - **墙钟时间**按时间边界切段。每段采用各活跃分支中仍在执行的最内层 Span。同类型并发只计一次，跨类型并发单列为 `Mixed types`，无活动的区间单列为 `Uninstrumented`。各项合计等于总耗时。
-- **独占耗时**对每个 Span 扣除其直接子 Span 在父区间内的覆盖并集，再按类型累加。并发分支各自计时，合计可能高于总耗时。百分比以独占耗时合计为分母。
+- **独占耗时**对每个 Span 扣除其直接子 Span 在父区间内的覆盖并集，再按类型累加。并发分支各自计时，合计可能高于总耗时。占比以所选口径的合计为分母，环形图中心标为 `Total elapsed` 或 `Total exclusive`。
 
 两个 Tool 从第 1 秒到第 3 秒同时执行时，墙钟时间记为 2 秒，独占耗时合计记为 4 秒。
 
@@ -42,10 +42,11 @@ description: 用 Agent、LLM、Tool、Workflow 的 Span 数据创作执行追踪
 
 ```bash
 node scripts/render-trace.mjs assets/sample-trace.json --out /path/to/report.html
+node scripts/render-trace.mjs assets/sample-trace.json --chart breakdown --out /path/to/breakdown.html
 node scripts/render-trace.mjs /path/to/trace.json --view tree --out /path/to/report.html
 ```
 
-- `--chart waterfall|breakdown|both` 选择成图范围，默认 `both`。
+- `--chart waterfall|breakdown|both` 选择仅瀑布图、独立环形图或瀑布图加底部堆叠横条，默认 `both`。
 - `--view grouped|tree` 选择瀑布图排序，默认 `grouped`。
 - `--latency wall-clock|exclusive` 指定拆分口径，分类版默认 `wall-clock`，树形版默认 `exclusive`。
 - `--sample` 显式标记模拟数据，也可在 JSON 设置 `trace.sample: true`。
