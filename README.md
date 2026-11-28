@@ -12,6 +12,7 @@
 | Skill | 用途 |
 | --- | --- |
 | [abstraction-thinking](abstraction-thinking/SKILL.md) | 从产品、架构和流程问题中提取不变量，建立简洁模型，推导可复用的设计结论与适用边界。 |
+| [agent-trace-diagrams](agent-trace-diagrams/SKILL.md) | 用 Span 数据生成执行追踪瀑布图和耗时拆分图，支持分类与树形布局，交付可导出 SVG、PNG 的离线 HTML。 |
 | [anti-ai-doc-writing](anti-ai-doc-writing/SKILL.md) | 写作、改稿和评审时合并重复自证与防御性解释，将密集否定改写为清晰规则，保留事实与关键条件。 |
 | [changeset-helper](changeset-helper/SKILL.md) | 管理 monorepo 的 Changesets 版本、变更记录和发布流程。 |
 | [harness](harness/SKILL.md) | 指引 AI 协作项目所处阶段、当前产物和下一步。 |

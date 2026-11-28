@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{TITLE}}</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; color: #222321; background: #fff; font: 14px system-ui, sans-serif; }
+    main { position: relative; max-width: 1280px; margin: 0 auto; }
+    .chart-frame { overflow-x: auto; }
+    .chart-frame > svg { display: block; width: 100%; min-width: 720px; height: auto; }
+    .exports { position: absolute; top: clamp(12px, 2.5vw, 33px); right: 3.75%; display: flex; gap: 8px; }
+    .exports[hidden] { display: none; }
+    button { min-height: 32px; padding: 0 10px; border: 1px solid #e0e1dd; border-radius: 6px; color: #444742; background: #fff; font: 550 12px system-ui, sans-serif; cursor: pointer; }
+    button:hover { background: #f5f5f2; }
+    button:disabled { opacity: 0.6; cursor: wait; }
+    :focus-visible { outline: 2px solid #525d65; outline-offset: -2px; }
+    #export-feedback { margin: 0 3.75%; color: #843d29; }
+    .sr-only { position: absolute; overflow: hidden; width: 1px; height: 1px; clip-path: inset(50%); }
+    @media (max-width: 719px) {
+      .exports { position: static; justify-content: flex-end; padding: 12px 16px 0; }
+    }
+    @media print {
+      .exports { display: none; }
+      .chart-frame { overflow: visible; }
+      .chart-frame > svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1 class="sr-only">{{TITLE}}</h1>
+    <div class="exports" role="group" aria-label="Export chart" hidden>
+      <button type="button" data-export="svg">Export SVG</button>
+      <button type="button" data-export="png">Export PNG</button>
+    </div>
+    <div class="chart-frame" role="region" aria-label="Agent trace chart" tabindex="0">
+      <svg xmlns="http://www.w3.org/2000/svg" id="trace-diagram" viewBox="0 0 1280 {{HEIGHT}}" width="1280" height="{{HEIGHT}}" role="img" aria-labelledby="trace-diagram-title trace-diagram-desc">
+        <title id="trace-diagram-title">{{TITLE}}</title>
+        <desc id="trace-diagram-desc">{{DESCRIPTION}}</desc>
+        <defs>
+          <clipPath id="trace-diagram-labels"><rect x="48" y="240" width="322" height="{{HEIGHT}}"/></clipPath>
+          <clipPath id="trace-diagram-tree-labels"><rect x="48" y="240" width="250" height="{{HEIGHT}}"/></clipPath>
+          <style>
+            #trace-diagram { font-family: system-ui, -apple-system, sans-serif; fill: #222321; font-variant-numeric: tabular-nums; }
+            .headline { font-size: 43px; font-weight: 655; letter-spacing: -1.65px; }
+            .caption, .axis { fill: #535851; font-size: 15px; }
+            .metric-label { fill: #555a54; font-size: 13px; font-weight: 650; letter-spacing: 1.05px; }
+            .metric-value { font-size: 31px; font-weight: 645; letter-spacing: -0.75px; }
+            .column { fill: #373c36; font-size: 16px; font-weight: 640; }
+            .group { fill: #454a43; font-size: 14px; font-weight: 680; letter-spacing: 0.85px; }
+            .span-name { font-size: 18px; font-weight: 540; }
+            .duration { fill: #343833; font-size: 17px; font-weight: 530; }
+            .status { fill: #4b554e; font-size: 16px; }
+            .attention { fill: #77503e; }
+            .error { fill: #963d32; }
+            .accent { fill: #923e28; font-weight: 660; }
+            .rule { stroke: #e3e5e0; }
+            .grid { stroke: #e9ebe7; }
+            .branch { fill: none; stroke: #a9aea6; stroke-width: 1.25; }
+            .section-title { font-size: 22px; font-weight: 660; letter-spacing: -0.35px; }
+            .breakdown-label { font-size: 17px; font-weight: 600; }
+            .bar-note { fill: #fff; font-size: 13px; font-weight: 650; }
+          </style>
+        </defs>
+        {{FIGURE}}
+      </svg>
+    </div>
+    <p id="export-feedback" role="status"></p>
+  </main>
+  <script>
+    const chart = document.getElementById('trace-diagram');
+    const controls = document.querySelector('.exports');
+    const feedback = document.getElementById('export-feedback');
+
+    async function rasterize(svg) {
+      const url = URL.createObjectURL(svg);
+      try {
+        const image = new Image();
+        image.src = url;
+        await image.decode();
+        const canvas = document.createElement('canvas');
+        const { width, height } = chart.viewBox.baseVal;
+        const scale = Math.min(2, 8192 / Math.max(width, height), Math.sqrt(16000000 / (width * height)));
+        canvas.width = Math.max(1, Math.round(width * scale));
+        canvas.height = Math.max(1, Math.round(height * scale));
+        canvas.getContext('2d').drawImage(image, 0, 0, canvas.width, canvas.height);
+        return await new Promise((resolve, reject) => {
+          canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error('PNG encoding failed')), 'image/png');
+        });
+      } finally {
+        URL.revokeObjectURL(url);
+      }
+    }
+
+    controls.addEventListener('click', async event => {
+      const button = event.target.closest('button[data-export]');
+      if (!button) return;
+      const format = button.dataset.export;
+      button.disabled = true;
+      feedback.textContent = '';
+      try {
+        const svg = new Blob([new XMLSerializer().serializeToString(chart)], { type: 'image/svg+xml;charset=utf-8' });
+        const url = URL.createObjectURL(format === 'png' ? await rasterize(svg) : svg);
+        const link = document.createElement('a');
+        link.href = url;
+        const filename = location.pathname.split('/').pop().replace(/\.html?$/i, '') || 'agent-trace';
+        link.download = `${decodeURIComponent(filename)}.${format}`;
+        document.body.append(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 30000);
+      } catch {
+        feedback.textContent = `Could not export ${format.toUpperCase()}. Please try again.`;
+      } finally {
+        button.disabled = false;
+      }
+    });
+    controls.hidden = false;
+  </script>
+</body>
+</html>

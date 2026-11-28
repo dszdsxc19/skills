@@ -1,0 +1,14 @@
+{
+  "trace": { "name": "Research agent", "sample": true },
+  "spans": [
+    { "id": "run", "name": "Research agent run", "type": "agent", "startMs": 0, "endMs": 6400, "status": "ok" },
+    { "id": "plan", "parentId": "run", "name": "Plan response", "type": "llm", "startMs": 160, "endMs": 880, "status": "ok" },
+    { "id": "gather", "parentId": "run", "name": "Gather context", "type": "workflow", "startMs": 960, "endMs": 3360, "status": "ok" },
+    { "id": "search", "parentId": "gather", "name": "Search knowledge base", "type": "tool", "startMs": 1060, "endMs": 3160, "status": "ok" },
+    { "id": "fetch", "parentId": "gather", "name": "Fetch source", "type": "tool", "startMs": 1060, "endMs": 1840, "status": "timeout" },
+    { "id": "context", "parentId": "gather", "name": "Load user context", "type": "tool", "startMs": 1120, "endMs": 1780, "status": "ok" },
+    { "id": "retry", "parentId": "gather", "name": "Fetch source (retry)", "type": "tool", "startMs": 1950, "endMs": 3070, "status": "ok" },
+    { "id": "compose", "parentId": "run", "name": "Compose response", "type": "llm", "startMs": 3480, "endMs": 6120, "status": "ok" },
+    { "id": "validate", "parentId": "run", "name": "Validate response", "type": "workflow", "startMs": 6150, "endMs": 6350, "status": "ok" }
+  ]
+}
