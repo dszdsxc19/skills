@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>对比矩阵</title>
+<style>
+:root{--ink:#202124;--muted:#707782;--line:#e5e7eb;--blue:#2459ba;--light:#f0f5ff;--paper:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}main{max-width:1020px;margin:0 auto;padding:44px 40px 36px}.eyebrow{font-size:12px;letter-spacing:1.4px;font-weight:650;color:var(--muted);text-transform:uppercase}h1{font-size:32px;letter-spacing:-.7px;margin:12px 0 8px;line-height:1.3}.subtitle{font-size:15px;line-height:1.65;color:var(--muted);margin:0 0 26px}.wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px}table{width:100%;min-width:520px;border-collapse:collapse;table-layout:fixed}col.dimension{width:44%}col.option{width:28%}th,td{padding:14px 18px;text-align:center;vertical-align:middle;font-size:15px;line-height:1.45;border-bottom:1px solid #edf0f3;overflow-wrap:anywhere}thead th{background:#f8f9fa;font-weight:650;padding:17px 14px}thead th:first-child,tbody th{text-align:left}thead .focus{background:#edf3fc;color:var(--blue)}tbody th{font-weight:500}tbody td.focus{background:#f8faff}.sub{display:block;font-size:11px;color:var(--muted);font-weight:400;margin-top:4px}tr.section th{padding:10px 18px;background:#f7f8fa;font-size:12px;color:var(--muted);font-weight:650;letter-spacing:.3px}tbody tr:last-child>*{border-bottom:0}.status{display:inline-flex;align-items:center;justify-content:center;width:21px;height:21px;font-size:19px;line-height:1;font-weight:550;color:#535d68}.partial{color:#8c6b2f}.unsupported,.unknown,.na{color:#9199a4}.gain{color:var(--blue);font-weight:700}.change th{font-weight:600}.change td.focus{background:var(--light)}td.prose{text-align:left}.legend{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;margin:16px 0 0;color:var(--muted);font-size:12px}.legend>span{display:inline-flex;align-items:center;gap:6px}.legend .status{font-size:15px;width:17px;height:17px}.note{color:var(--muted);font-size:12px;line-height:1.75;margin:16px 0 0}.takeaway{display:flex;align-items:baseline;gap:12px;border-top:1px solid var(--line);padding-top:17px;margin-top:24px;font-size:16px;line-height:1.6}.takeaway-label{flex:none;color:var(--muted);font-size:12px;font-weight:650}.takeaway strong{color:var(--blue)}
+@media(max-width:650px){main{padding:28px 15px}h1{font-size:25px}.subtitle{font-size:13px;margin-bottom:20px}th,td{padding:12px 10px;font-size:13px}thead th{font-size:13px}tr.section th{padding:8px 10px}.takeaway{font-size:14px}.note{font-size:11px}}
+@media print{@page{size:A4 landscape;margin:12mm}main{max-width:none;padding:0}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}.wrap{overflow:visible}table{min-width:0}thead{display:table-header-group}tr,.takeaway{break-inside:avoid}h1{font-size:27px}th,td{padding-top:9px;padding-bottom:9px}}
+</style>
+</head>
+<body><main>
+<div class="eyebrow">Capability Comparison Matrix</div>
+<h1>比较主题：方案 A 与方案 B</h1>
+<p class="subtitle">一句话说明比较目的与核心问题。</p>
+<div class="wrap"><table aria-label="方案能力对比">
+<colgroup><col class="dimension"><col class="option"><col class="option"></colgroup>
+<thead><tr><th scope="col">关键能力</th><th scope="col">方案 A<span class="sub">比较基线</span></th><th scope="col" class="focus">方案 B<span class="sub">变更方案</span></th></tr></thead>
+<tbody>
+<tr class="section"><th colspan="3" scope="rowgroup">01　基础能力 · 保持不变</th></tr>
+<tr><th scope="row">能力维度 1</th><td><span class="status" aria-label="支持">✓</span></td><td class="focus"><span class="status" aria-label="支持">✓</span></td></tr>
+<tr class="section"><th colspan="3" scope="rowgroup">02　新增或增强能力</th></tr>
+<tr class="change"><th scope="row">能力维度 2</th><td><span class="status partial" aria-label="受限支持">△</span></td><td class="focus"><span class="status gain" aria-label="支持，较基线增强">✓</span></td></tr>
+<tr class="change"><th scope="row">能力维度 3</th><td><span class="status unsupported" aria-label="当前未提供">×</span></td><td class="focus"><span class="status gain" aria-label="支持，较基线新增">✓</span></td></tr>
+<tr class="section"><th colspan="3" scope="rowgroup">03　其他比较维度</th></tr>
+<tr><th scope="row">能力维度 4</th><td><span class="status unknown" aria-label="待确认">?</span></td><td class="focus"><span class="status na" aria-label="不适用">—</span></td></tr>
+</tbody></table></div>
+<div class="legend"><span><span class="status">✓</span>支持</span><span><span class="status partial">△</span>受限支持</span><span><span class="status unsupported">×</span>当前未提供</span><span><span class="status unknown">?</span>待确认</span><span><span class="status na">—</span>不适用</span><span><span class="status gain">✓</span>新增或增强</span></div>
+<p class="note">比较前提：说明方案范围、版本、依赖或权限条件。必要时附上数据来源。</p>
+<div class="takeaway"><span class="takeaway-label">核心变化</span><span>用一句话总结矩阵所支持的<strong>关键差异</strong>。</span></div>
+</main></body></html>

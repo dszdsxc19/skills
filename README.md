@@ -16,6 +16,7 @@
 | [agent-trace-diagrams](agent-trace-diagrams/SKILL.md) | 用 Span 数据生成执行追踪瀑布图和耗时拆分图，支持分类与树形布局，交付可导出 SVG、PNG 的离线 HTML。 |
 | [anti-ai-doc-writing](anti-ai-doc-writing/SKILL.md) | 写作、改稿和评审时合并重复自证与防御性解释，将密集否定改写为清晰规则，保留事实与关键条件。 |
 | [changeset-helper](changeset-helper/SKILL.md) | 管理 monorepo 的 Changesets 版本、变更记录和发布流程。 |
+| [comparison-matrix](comparison-matrix/SKILL.md) | 将能力、功能和技术方案的差异整理成可离线打开的 HTML 对比矩阵。 |
 | [harness](harness/SKILL.md) | 指引 AI 协作项目所处阶段、当前产物和下一步。 |
 | [harness-check](harness-check/SKILL.md) | 用脚本检查项目是否偏离既定系统设计流程。 |
 | [harness-next](harness-next/SKILL.md) | 验证阶段产物后推进流程，并创建下一阶段模板。 |
