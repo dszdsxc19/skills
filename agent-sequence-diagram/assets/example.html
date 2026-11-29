@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agent 时序图示例 · CSV 校验与修正</title>
+  <style>
+    body {
+      margin: 0;
+      color: #1e293b;
+      background: #fff;
+      font: 16px/1.5 system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    main { max-width: 960px; margin: 32px auto; padding: 0 20px; }
+    h1 { font-size: 26px; margin: 0 0 6px; }
+    p { margin: 0 0 16px; color: #475569; }
+    .viewport { overflow-x: auto; }
+    svg { display: block; width: 100%; min-width: 720px; height: auto; }
+    .lane { fill: #f1f5f9; stroke: #cbd5e1; }
+    .loop { fill: #f8fafc; stroke: #cbd5e1; }
+    .lifeline { stroke: #94a3b8; stroke-dasharray: 4 5; }
+    .message { stroke: #4b78b5; stroke-width: 1.5; marker-end: url(#arrow); }
+    .return { stroke-dasharray: 5 4; }
+    .failed { stroke: #c3423b; marker-end: url(#arrow-failed); }
+    .passed { stroke: #287a55; marker-end: url(#arrow-passed); }
+    .label {
+      fill: #1e293b;
+      font-size: 14px;
+      text-anchor: middle;
+      paint-order: stroke;
+      stroke: #f8fafc;
+      stroke-width: 3px;
+      stroke-linejoin: round;
+    }
+    .label.failed-text { fill: #a62d28; }
+    .label.passed-text { fill: #216447; }
+    .heading { fill: #334155; font-size: 14px; font-weight: 650; }
+    .note { fill: #475569; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Agent 如何校验并修正 CSV</h1>
+    <p>虚构示例。纵向表示事件顺序。实线表示请求或交付，虚线表示返回。</p>
+    <div class="viewport">
+      <svg viewBox="0 0 960 610" role="img" aria-labelledby="diagram-title diagram-description"
+           xmlns="http://www.w3.org/2000/svg">
+        <title id="diagram-title">CSV 校验与修正时序图</title>
+        <desc id="diagram-description">模型使用技能规则生成 CSV。首次校验发现缺少表头，第二轮补齐表头并通过校验，第三轮向用户交付。</desc>
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+            <path d="M0 0 L8 4 L0 8 Z" fill="#4b78b5"/>
+          </marker>
+          <marker id="arrow-failed" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+            <path d="M0 0 L8 4 L0 8 Z" fill="#c3423b"/>
+          </marker>
+          <marker id="arrow-passed" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+            <path d="M0 0 L8 4 L0 8 Z" fill="#287a55"/>
+          </marker>
+        </defs>
+
+        <g class="lane">
+          <rect x="12" y="8" width="128" height="36" rx="4"/>
+          <rect x="205" y="8" width="150" height="36" rx="4"/>
+          <rect x="427" y="8" width="122" height="36" rx="4"/>
+          <rect x="641" y="8" width="134" height="36" rx="4"/>
+        </g>
+        <g class="heading" text-anchor="middle">
+          <text x="76" y="31">用户</text>
+          <text x="280" y="31">Agent / Harness</text>
+          <text x="488" y="31">模型</text>
+          <text x="708" y="31">校验工具</text>
+        </g>
+
+        <rect class="loop" x="164" y="114" width="596" height="160" rx="4"/>
+        <rect class="loop" x="164" y="286" width="596" height="160" rx="4"/>
+        <rect class="loop" x="164" y="458" width="596" height="108" rx="4"/>
+        <g class="lifeline">
+          <path d="M76 44 V604 M280 44 V604 M488 44 V604 M708 44 V604"/>
+        </g>
+
+        <text class="label" x="178" y="78">导出带表头的 CSV</text>
+        <line class="message" x1="76" y1="88" x2="280" y2="88"/>
+
+        <text class="heading" x="177" y="135">Loop 01 · 生成并校验</text>
+        <text class="label" x="384" y="151">提交数据和技能规则</text>
+        <line class="message" x1="280" y1="159" x2="488" y2="159"/>
+        <text class="label" x="384" y="185">返回 CSV 并请求校验</text>
+        <line class="message return" x1="488" y1="193" x2="280" y2="193"/>
+        <text class="label" x="494" y="219">校验表头</text>
+        <line class="message" x1="280" y1="227" x2="708" y2="227"/>
+        <text class="label failed-text" x="494" y="253">未通过 · 缺少表头</text>
+        <line class="message return failed" x1="708" y1="261" x2="280" y2="261"/>
+
+        <rect class="lane" x="781" y="224" width="165" height="52" rx="4"/>
+        <path d="M760 261 H781" stroke="#94a3b8"/>
+        <text class="note" x="792" y="245">① 校验指出缺失字段</text>
+        <text class="note" x="792" y="264">第二轮据此补齐表头</text>
+
+        <text class="heading" x="177" y="307">Loop 02 · 修正并复验</text>
+        <text class="label" x="384" y="323">提交 CSV 和校验结果</text>
+        <line class="message" x1="280" y1="331" x2="488" y2="331"/>
+        <text class="label" x="384" y="357">补齐表头并请求复验</text>
+        <line class="message return" x1="488" y1="365" x2="280" y2="365"/>
+        <text class="label" x="494" y="391">复验修正后的 CSV</text>
+        <line class="message" x1="280" y1="399" x2="708" y2="399"/>
+        <text class="label passed-text" x="494" y="425">通过 · 表头和列数符合要求</text>
+        <line class="message return passed" x1="708" y1="433" x2="280" y2="433"/>
+
+        <text class="heading" x="177" y="479">Loop 03 · 生成回复</text>
+        <text class="label" x="384" y="501">提交文件和复验结果</text>
+        <line class="message" x1="280" y1="509" x2="488" y2="509"/>
+        <text class="label" x="384" y="535">返回交付说明</text>
+        <line class="message return" x1="488" y1="543" x2="280" y2="543"/>
+
+        <text class="label passed-text" x="178" y="585">交付通过校验的 CSV</text>
+        <line class="message passed" x1="280" y1="593" x2="76" y2="593"/>
+      </svg>
+    </div>
+  </main>
+</body>
+</html>
