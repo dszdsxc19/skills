@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Allocation chart</title><style>
+:root {
+  color-scheme: light;
+  --ink: #17191d; --muted: #787c83; --line: #e9eaec; --track: #f0f1f2;
+  --base:#98a5b7; --dark:#65748a; --green:#179b4c; --orange:#d9790b; --gray:#a0a1a7;
+  font-family: -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;
+  font-synthesis: none;
+}
+* {box-sizing: border-box;}
+body {margin:0;background:#fafafa;color:var(--ink); min-height:100vh;display:grid;place-items:center;padding:40px 28px;}
+.card {width:min(100%,1100px); background:white;border:1px solid #dedfe2;border-radius:24px;padding:32px 32px 26px;}
+header {display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:29px;}
+h1 {font-size:23px;font-weight:700;letter-spacing:-.035em;margin:0;}
+.switch {display:flex;gap:4px;align-items:center;}
+.switch button {border:0;background:transparent; color:var(--muted);font:inherit;font-size:16px;cursor:pointer;border-radius:24px;padding:8px 16px;white-space:nowrap;transition:background .15s,color .15s;}
+.switch button:hover {background:#f7f7f8;color:var(--ink);}
+.switch button[aria-pressed="true"] {background:#f1f1f2;color:var(--ink);font-weight:650;}
+button:focus-visible {outline:2px solid #65748a;outline-offset:3px;}
+.timeline {display:flex;gap:5px;height:44px;}
+.segment {min-width:0; flex-basis:0;display:flex;align-items:center;justify-content:center;border-radius:8px;background:var(--color);color:white;font-size:14px;font-weight:550;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;}
+.ticks {display:flex;justify-content:space-between;margin-top:7px;color:#91959b;font-size:12px;font-variant-numeric:tabular-nums;}
+.rows {margin-top:16px;}
+.row {display:grid;grid-template-columns:202px minmax(40px,1fr) 65px 66px;gap:16px;align-items:center;min-height:46px;}
+.colheads {min-height:23px;margin-bottom:1px;color:var(--muted);font-size:11px;}
+.colheads span:nth-child(n+3){text-align:right;}
+.label {display:flex;align-items:center;gap:12px;font-size:17px;line-height:1.35;}
+.dot {width:11px;height:11px;flex:none;border-radius:50%;background:var(--color);}
+.track {height:16px;border-radius:999px;background:var(--track);overflow:hidden;}
+.fill {height:100%;border-radius:999px;background:var(--color);}
+.duration,.elapsed {font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap;}
+.duration {font-size:17px;font-weight:560;}
+.elapsed {font-size:13px;color:var(--muted);}
+.summary {border-top:1px solid var(--line);margin-top:25px;padding-top:27px;display:grid;grid-template-columns:1fr 1fr;gap:25px;}
+.stat-label {font-size:16px;color:#71757b;}
+.stat-value {font-size:34px;letter-spacing:-.04em;line-height:1.18;font-weight:700;margin-top:13px;font-variant-numeric:tabular-nums;}
+.stat-value.emphasis {color:#076e38;}
+.stat-note {font-size:15px;color:var(--muted);margin-top:14px;line-height:1.5;}
+.sr-only {position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+@media(max-width:720px){body{padding:16px 10px;}.card{padding:22px 16px;border-radius:16px;}header{flex-wrap:wrap;gap:14px;margin-bottom:20px;}h1{font-size:20px;}.switch button{padding:7px 12px;font-size:14px;}.timeline{height:36px;gap:3px;}.segment{border-radius:6px;font-size:12px;}.row{grid-template-columns:minmax(112px, 155px) minmax(24px,1fr) 49px 42px;gap:8px;min-height:46px;}.colheads{min-height:23px;}.label{font-size:13px;gap:7px;}.dot{width:8px;height:8px;}.track{height:12px;}.duration{font-size:14px;}.elapsed{font-size:11px;}.summary{gap:16px;margin-top:18px;padding-top:20px;}.stat-label{font-size:13px;}.stat-value{font-size:27px;}.stat-note{font-size:12px;}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;}}
+@media print{body{background:white;padding:0;display:block;}.card{width:100%;border:0;padding:20px;} .switch button[aria-pressed="false"]{display:none;} *{-webkit-print-color-adjust:exact;print-color-adjust:exact;} .card{break-inside:avoid;}}
+
+[hidden]{display:none!important;}
+.card.no-cumulative .row{grid-template-columns:minmax(112px,202px) minmax(24px,1fr) minmax(65px,auto);}
+.card.no-cumulative .elapsed{display:none;}
+.label span:last-child{overflow-wrap:anywhere;min-width:0;}
+.switch{flex-wrap:wrap;justify-content:flex-end;}
+.segment{flex-shrink:0;}
+ .qualitative .timeline{height:35px;gap:5px;}
+ .qualitative .segment{background:transparent;border:1px solid var(--line);border-top:4px solid var(--color);color:var(--ink);font-size:13px;border-radius:6px;}
+ .qualitative .track{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;background:transparent;overflow:visible;}
+ .qualitative .fill{display:none;}
+ .level-cell{display:none;}
+ .qualitative .level-cell{display:block;background:var(--track);border-radius:4px;}
+ .qualitative .level-cell.active{background:var(--color);}
+ .qualitative .duration{font-size:15px;}
+ .qualitative .stat-value{font-size:clamp(20px,3vw,27px);letter-spacing:-.02em;overflow-wrap:anywhere;}
+ .mode-note{font-size:12px;color:var(--muted);line-height:1.5;margin:0 0 12px;}
+ .qualitative .ticks span:first-child{overflow-wrap:anywhere;}
+
+@media(max-width:720px){.card.no-cumulative .row{grid-template-columns:minmax(100px,145px) minmax(24px,1fr) minmax(50px,auto);}.switch{justify-content:flex-start;}.row{grid-template-columns:minmax(90px, 145px) minmax(18px,1fr) minmax(49px,auto) minmax(42px,auto);}}
+@media(max-width:360px){.row,.card.no-cumulative .row{grid-template-columns:minmax(65px,1fr) minmax(18px,1fr) auto auto;gap:5px}.card.no-cumulative .row{grid-template-columns:minmax(65px,1fr) minmax(18px,1fr) auto;}.dot{width:6px;height:6px;}.label{font-size:12px;gap:4px;}.duration{font-size:12px;}.elapsed{font-size:10px;}}
+</style></head><body>
+<main class="card" aria-labelledby="title">
+<header><h1 id="title"></h1><nav class="switch" aria-label="选择分配方案"></nav></header>
+<p class="mode-note" id="mode-note" hidden></p>
+<div class="timeline" id="timeline" role="img" aria-label="整体构成"></div>
+<div class="ticks" aria-hidden="true"><span id="zero-label"></span><span id="total-label"></span></div>
+<section class="rows" aria-label="各项分配"><div class="row colheads" aria-hidden="true"><span></span><span id="scale-label"></span><span id="value-head">本项</span><span class="elapsed">累计</span></div><div id="rows"></div></section>
+<section class="summary" aria-label="分配摘要"><div><div id="focus-label" class="stat-label"></div><div id="focus-pct" class="stat-value emphasis"></div><div class="stat-note" id="focus-note"></div></div><div><div id="main-label" class="stat-label"></div><div id="talk-time" class="stat-value"></div><div class="stat-note" id="qa-note"></div></div></section>
+<p class="sr-only" id="announcement" aria-live="polite"></p>
+</main>
+<script type="application/json" id="allocation-data">{"title": "分享详略规划", "unit": "min", "sections": [{"id": "intro", "label": "1. 概述", "role": "base"}, {"id": "background", "label": "2. 背景与痛点", "role": "context"}, {"id": "architecture", "label": "3. 整体架构", "role": "context"}, {"id": "practice", "label": "4. 场景实践", "role": "primary"}, {"id": "optimization", "label": "5. 踩坑与优化", "role": "secondary"}, {"id": "evaluation", "label": "6–7. 评测与成本", "role": "base"}, {"id": "conclusion", "label": "8. 总结", "role": "base"}, {"id": "qa", "label": "9. Q\u0026A", "role": "reserve"}], "plans": [{"id": "rough", "label": "详略规划", "mode": "qualitative", "levels": {"intro": "略讲", "background": "重点", "architecture": "重点", "practice": "精讲", "optimization": "重点", "evaluation": "简讲", "conclusion": "简讲", "qa": "预留"}}], "defaultPlan": "rough", "focusIds": ["practice", "optimization"], "focusLabel": "场景实践 + 工程优化", "mainLabel": "正式分享时长", "reserveLabel": "Q\u0026A", "showCumulative": true}</script>
+<script>
+'use strict';
+const data = JSON.parse(document.getElementById('allocation-data').textContent);
+const $ = id => document.getElementById(id);
+const colors={base:'var(--base)',context:'var(--dark)',primary:'var(--green)',secondary:'var(--orange)',reserve:'var(--gray)'};
+const sections=data.sections;
+const allValues=data.plans.filter(p=>p.mode!=="qualitative").flatMap(p=>sections.map(s=>p.values[s.id]));
+const max=allValues.length?Math.max(...allValues):1;
+const levels=["略讲","简讲","常规","重点","精讲"];
+const card=document.querySelector(".card");
+const sum=values=>values.reduce((a,b)=>a+b,0);
+const fmt=n=>String(Number(n.toPrecision(15)));
+const amount=n=>`${fmt(n)} ${data.unit}`;
+const focusIds=data.focusIds||[];
+const entries=[];
+const buttons=[];
+const make=(tag,cls,text)=>{const e=document.createElement(tag); if(cls)e.className=cls; if(text!==undefined)e.textContent=text;return e;};
+$('title').textContent=data.title;document.title=data.title;
+$('zero-label').textContent=amount(0);
+$('scale-label').textContent=`统一比例 · 最大 ${amount(max)}`;
+$('main-label').textContent=data.mainLabel||'主要分配';
+if(data.showCumulative===false)document.querySelector('.card').classList.add('no-cumulative');
+const nav=document.querySelector('.switch');nav.hidden=data.plans.length<2;
+for(const plan of data.plans){const b=make('button',null,plan.label);b.type='button';b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>render(plan.id));nav.append(b);buttons.push({b,id:plan.id});}
+for(const s of sections){
+  const segment=make('div','segment');segment.style.setProperty('--color',colors[s.role]);$('timeline').append(segment);
+  const row=make('div','row');row.style.setProperty('--color',colors[s.role]);
+  const label=make('div','label');const dot=make('span','dot');dot.setAttribute('aria-hidden','true');label.append(dot,make('span',null,s.label));
+  const track=make('div','track');track.setAttribute('aria-hidden','true');const fill=make('div','fill');const cells=levels.map(()=>make('div','level-cell'));track.append(fill,...cells);
+  const duration=make('div','duration'),elapsed=make('div','elapsed');row.append(label,track,duration,elapsed);$('rows').append(row);entries.push({segment,fill,duration,elapsed,cells,track});
+}
+let current;
+function updateLabels(){
+  if(!current||current.mode==="qualitative")return;
+  entries.forEach((e,i)=>{const v=current.values[sections[i].id];e.segment.textContent='';if(v<=0)return;const label=amount(v);const probe=make('span',null,label);probe.style.cssText='position:absolute;visibility:hidden;white-space:nowrap;';e.segment.append(probe);const fits=probe.getBoundingClientRect().width+14<=e.segment.clientWidth;probe.remove();if(fits)e.segment.textContent=label;});
+}
+function render(id){
+  const plan=data.plans.find(p=>p.id===id);current=plan;
+  const qualitative=plan.mode==='qualitative';
+  card.classList.toggle('qualitative',qualitative);
+  card.classList.toggle('no-cumulative',qualitative||data.showCumulative===false);
+  $('mode-note').hidden=!qualitative;
+  $('mode-note').textContent=qualitative?'定性规划 · 仅表达相对详略，不代表实际时长或占比。':'';
+  $('timeline').hidden=qualitative&&data.showCumulative===false;
+  document.querySelector('.ticks').hidden=qualitative&&data.showCumulative===false;
+  $('value-head').textContent=qualitative?'详略':'本项';
+  buttons.forEach(({b,id})=>b.setAttribute('aria-pressed',String(id===plan.id)));
+  if(qualitative){
+    $('zero-label').textContent='讲述顺序（等宽，不代表时长）';
+    $('total-label').textContent='';
+    $('scale-label').textContent='五档详略 · 略讲 → 精讲';
+    const descriptions=[];
+    sections.forEach((s,i)=>{
+      const e=entries[i],level=plan.levels[s.id],count=levels.indexOf(level)+1;
+      e.segment.hidden=false;e.segment.style.flexGrow='1';e.segment.textContent=String(i+1);e.segment.title=s.label+' · '+level;
+      e.duration.textContent=level;e.elapsed.textContent='';e.elapsed.removeAttribute('aria-label');
+      e.cells.forEach((cell,j)=>cell.classList.toggle('active',j<count));
+      e.track.style.visibility=count?'visible':'hidden';
+      descriptions.push(s.label+'：'+level);
+    });
+    $('timeline').setAttribute('aria-label','讲述顺序：'+descriptions.join('；'));
+    $('focus-label').textContent='重点内容';
+    const keySections=focusIds.length?sections.filter(s=>focusIds.includes(s.id)&&['重点','精讲'].includes(plan.levels[s.id])):sections.filter(s=>['重点','精讲'].includes(plan.levels[s.id]));
+    $('focus-pct').textContent=keySections.length?(focusIds.length&&keySections.length===focusIds.length?data.focusLabel:keySections.map(s=>s.label).join(' · ')):'尚未确定';
+    $('focus-note').textContent=keySections.length?'优先分配讲述篇幅':'根据目标与受众进一步确定详略';
+    $('main-label').textContent='总时长';$('talk-time').textContent='待定';
+    $('qa-note').textContent=sections.some(s=>s.role==='reserve')?'包含预留环节，具体时长尚未确定':'确定总预算后再量化分配';
+    $('announcement').textContent='定性规划，'+descriptions.join('；');
+    return;
+  }
+  $('zero-label').textContent=amount(0);
+  $('scale-label').textContent=`统一比例 · 最大 ${amount(max)}`;
+  $('main-label').textContent=data.mainLabel||'主要分配';
+  entries.forEach(e=>{e.track.style.visibility='visible';});
+  const values=sections.map(s=>plan.values[s.id]);const total=sum(values);const reserve=sum(sections.filter(s=>s.role==='reserve').map(s=>plan.values[s.id]));const main=Math.max(0,total-reserve);const focus=sum(focusIds.map(id=>plan.values[id]));
+  let elapsed=0;
+  for(let i=0;i<sections.length;i++){
+    const v=values[i],s=sections[i],e=entries[i],start=elapsed;elapsed+=v;
+    e.segment.hidden=v===0;e.segment.style.flexGrow=String(v/total);e.segment.title=`${s.label} · ${amount(v)}${data.showCumulative===false?'':` (${fmt(start)}–${amount(elapsed)})`}`;
+    e.fill.style.width=`${100*v/max}%`;e.duration.textContent=amount(v);e.elapsed.textContent=amount(elapsed);e.elapsed.setAttribute('aria-label',`累计 ${amount(elapsed)}`);
+  }
+  $('timeline').setAttribute('aria-label',sections.map((s,i)=>`${s.label}: ${amount(values[i])}`).join('；'));
+  $('total-label').textContent=amount(total);
+  $('focus-label').textContent=focusIds.length?data.focusLabel:'总分配';
+  $('focus-pct').textContent=focusIds.length?(main>0?`${Math.round(100*focus/main)}%`:'—'):amount(total);
+  $('focus-note').textContent=focusIds.length?`占${data.mainLabel||'主要分配'} · ${fmt(focus)} / ${amount(main)}`:'包含全部分配项目';
+  $('talk-time').textContent=amount(main);
+  $('qa-note').textContent=reserve>0?`另留 ${amount(reserve)} · ${data.reserveLabel||'预留'}`:'无额外预留';
+  buttons.forEach(({b,id})=>b.setAttribute('aria-pressed',String(id===plan.id)));
+  $('announcement').textContent=`${plan.label}，合计 ${amount(total)}，主要分配 ${amount(main)}，预留 ${amount(reserve)}`;
+  updateLabels();requestAnimationFrame(updateLabels);
+}
+render(data.defaultPlan);
+window.addEventListener('resize',updateLabels);
+if(document.fonts)document.fonts.ready.then(updateLabels);
+</script></body></html>

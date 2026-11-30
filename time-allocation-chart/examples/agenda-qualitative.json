@@ -1,0 +1,72 @@
+{
+  "title": "分享详略规划",
+  "unit": "min",
+  "sections": [
+    {
+      "id": "intro",
+      "label": "1. 概述",
+      "role": "base"
+    },
+    {
+      "id": "background",
+      "label": "2. 背景与痛点",
+      "role": "context"
+    },
+    {
+      "id": "architecture",
+      "label": "3. 整体架构",
+      "role": "context"
+    },
+    {
+      "id": "practice",
+      "label": "4. 场景实践",
+      "role": "primary"
+    },
+    {
+      "id": "optimization",
+      "label": "5. 踩坑与优化",
+      "role": "secondary"
+    },
+    {
+      "id": "evaluation",
+      "label": "6–7. 评测与成本",
+      "role": "base"
+    },
+    {
+      "id": "conclusion",
+      "label": "8. 总结",
+      "role": "base"
+    },
+    {
+      "id": "qa",
+      "label": "9. Q&A",
+      "role": "reserve"
+    }
+  ],
+  "plans": [
+    {
+      "id": "rough",
+      "label": "详略规划",
+      "mode": "qualitative",
+      "levels": {
+        "intro": "略讲",
+        "background": "重点",
+        "architecture": "重点",
+        "practice": "精讲",
+        "optimization": "重点",
+        "evaluation": "简讲",
+        "conclusion": "简讲",
+        "qa": "预留"
+      }
+    }
+  ],
+  "defaultPlan": "rough",
+  "focusIds": [
+    "practice",
+    "optimization"
+  ],
+  "focusLabel": "场景实践 + 工程优化",
+  "mainLabel": "正式分享时长",
+  "reserveLabel": "Q&A",
+  "showCumulative": true
+}

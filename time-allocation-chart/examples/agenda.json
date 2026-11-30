@@ -1,0 +1,25 @@
+{
+  "title": "分享时间分配",
+  "unit": "min",
+  "sections": [
+    {"id": "intro", "label": "1. 概述", "role": "base"},
+    {"id": "background", "label": "2. 背景与痛点", "role": "context"},
+    {"id": "architecture", "label": "3. 整体架构", "role": "context"},
+    {"id": "practice", "label": "4. 场景实践", "role": "primary"},
+    {"id": "optimization", "label": "5. 踩坑与优化", "role": "secondary"},
+    {"id": "evaluation", "label": "6–7. 评测与成本", "role": "base"},
+    {"id": "conclusion", "label": "8. 总结", "role": "base"},
+    {"id": "qa", "label": "9. Q&A", "role": "reserve"}
+  ],
+  "plans": [
+    {"id": "30", "label": "30 分钟", "total": 30, "values": {"intro": 1, "background": 4, "architecture": 5, "practice": 8, "optimization": 5, "evaluation": 1, "conclusion": 1, "qa": 5}},
+    {"id": "40", "label": "40 分钟", "total": 40, "values": {"intro": 2, "background": 5, "architecture": 6, "practice": 11, "optimization": 7, "evaluation": 2, "conclusion": 2, "qa": 5}},
+    {"id": "60", "label": "60 分钟", "total": 60, "values": {"intro": 3, "background": 7, "architecture": 10, "practice": 17, "optimization": 12, "evaluation": 3, "conclusion": 3, "qa": 5}}
+  ],
+  "defaultPlan": "40",
+  "focusIds": ["practice", "optimization"],
+  "focusLabel": "场景实践 + 工程优化",
+  "mainLabel": "正式分享时长",
+  "reserveLabel": "Q&A",
+  "showCumulative": true
+}

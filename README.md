@@ -35,6 +35,7 @@
 | [siddhartha-wiki-audit](siddhartha-wiki-audit/SKILL.md) | 审计 Siddhartha wiki 的 metadata、类型边界、连接、索引和重复内容。 |
 | [skill-manager](skill-manager/SKILL.md) | 为发现、创建、安装、同步和维护 skill 提供统一路由。 |
 | [technical-writing](technical-writing/SKILL.md) | 与作者共建技术文档大纲、逐章写作，规划图表、整合图文并审阅成稿。 |
+| [time-allocation-chart](time-allocation-chart/SKILL.md) | 生成离线 HTML 分配图，展示定量时间或资源预算、定性详略规划，并支持切换方案。 |
 | [vscode-worktree-workflow](vscode-worktree-workflow/SKILL.md) | 用 VS Code multi-root workspace 和 Git worktree 组织多仓库、多需求并行开发。 |
 | [writing-editor](writing-editor/SKILL.md) | 作为克制的第一读者 review 草稿，优先帮助作者自己修改。 |
 | [wx-mp-clip](wx-mp-clip/SKILL.md) | 无人值守抓取微信公众号文章（含图片消息轮播）：CDP 驱动 headless Chrome 加真实登录 cookie 过风控，下载原图并经 macOS Vision OCR 还原全文，输出自包含 Markdown。 |
