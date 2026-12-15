@@ -46,7 +46,7 @@
 
 每个技能进入对应 `AGENTS.md` 查看安装命令。固定提交用于恢复已核对的版本；更新时先确认来源和本机定制。历史安装记录缺失的部分条目使用经过内容核对的恢复来源，指针中注明依据。
 
-本次索引包含 260 个第三方技能，按来源折叠展示：
+本次索引包含 263 个第三方技能，按来源折叠展示：
 
 <details>
 <summary>@google/stitch（1 个）</summary>
@@ -521,6 +521,13 @@
 </details>
 
 <details>
+<summary>Leonxlnx/taste-skill（1 个）</summary>
+
+- [design-taste-frontend](design-taste-frontend/AGENTS.md)
+
+</details>
+
+<details>
 <summary>libtv-labs/libtv-skills（1 个）</summary>
 
 - [libtv-skill](libtv-skill/AGENTS.md)
@@ -597,6 +604,13 @@
 </details>
 
 <details>
+<summary>Nutlope/hallmark（1 个）</summary>
+
+- [hallmark](hallmark/AGENTS.md)
+
+</details>
+
+<details>
 <summary>op7418/guizang-ppt-skill（1 个）</summary>
 
 - [guizang-ppt-skill](guizang-ppt-skill/AGENTS.md)
@@ -607,6 +621,13 @@
 <summary>op7418/guizang-social-card-skill（1 个）</summary>
 
 - [guizang-social-card-skill](guizang-social-card-skill/AGENTS.md)
+
+</details>
+
+<details>
+<summary>pbakaus/impeccable（1 个）</summary>
+
+- [impeccable](impeccable/AGENTS.md)
 
 </details>
 
