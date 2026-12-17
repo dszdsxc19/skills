@@ -1,0 +1,4 @@
+interface:
+  display_name: "从想法到短片"
+  short_description: "用代码制作中文故事短片，按需通过 Ego 发布到小红书和抖音并核实结果"
+  default_prompt: "用 $idea-to-video 把我的想法做成中文故事短片，交付成片、横竖封面和两版文案，先不发布。"

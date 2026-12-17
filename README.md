@@ -20,6 +20,7 @@
 | [harness](harness/SKILL.md) | 指引 AI 协作项目所处阶段、当前产物和下一步。 |
 | [harness-check](harness-check/SKILL.md) | 用脚本检查项目是否偏离既定系统设计流程。 |
 | [harness-next](harness-next/SKILL.md) | 验证阶段产物后推进流程，并创建下一阶段模板。 |
+| [idea-to-video](idea-to-video/SKILL.md) | 将一句想法做成中文故事短片，交付代码工程、字幕、横竖封面和文案，按需通过 Ego 发布到小红书和抖音并核实结果。 |
 | [immich-media-ingest](immich-media-ingest/SKILL.md) | 下载或导入媒体到 Immich，校验原件、复用重复素材、保存来源并回读核验入库结果。 |
 | [incident-retrospective](incident-retrospective/SKILL.md) | 编写与更新故障复盘，明确发生、引入与恢复时间、影响范围、根因证据、修复对比和验收边界，支持图文 HTML 交付。 |
 | [information-writing-strategy](information-writing-strategy/SKILL.md) | 在商业写作前明确受众、目标、核心信息、文章类型和详细提纲。 |
