@@ -47,7 +47,7 @@
 
 每个技能进入对应 `AGENTS.md` 查看安装命令。固定提交用于恢复已核对的版本；更新时先确认来源和本机定制。历史安装记录缺失的部分条目使用经过内容核对的恢复来源，指针中注明依据。
 
-本次索引包含 271 个第三方技能，按来源折叠展示：
+本次索引包含 278 个第三方技能，按来源折叠展示：
 
 <details>
 <summary>@google/stitch（1 个）</summary>
@@ -300,6 +300,13 @@
 </details>
 
 <details>
+<summary>helloianneo/ian-xiaohei-illustrations（1 个）</summary>
+
+- [ian-xiaohei-illustrations](ian-xiaohei-illustrations/AGENTS.md)
+
+</details>
+
+<details>
 <summary>https://aihot.news/aihot-skill/（1 个）</summary>
 
 - [aihot](aihot/AGENTS.md)
@@ -531,8 +538,9 @@
 </details>
 
 <details>
-<summary>JimLiu/baoyu-skills（3 个）</summary>
+<summary>JimLiu/baoyu-skills（4 个）</summary>
 
+- [baoyu-comic](baoyu-comic/AGENTS.md)
 - [baoyu-diagram](baoyu-diagram/AGENTS.md)
 - [baoyu-infographic](baoyu-infographic/AGENTS.md)
 - [baoyu-xhs-images](baoyu-xhs-images/AGENTS.md)
@@ -696,6 +704,16 @@
 </details>
 
 <details>
+<summary>scenario-labs/skills（4 个）</summary>
+
+- [scenario](scenario/AGENTS.md)
+- [scenario-comic-creator](scenario-comic-creator/AGENTS.md)
+- [scenario-mangaka](scenario-mangaka/AGENTS.md)
+- [scenario-text-overlay](scenario-text-overlay/AGENTS.md)
+
+</details>
+
+<details>
 <summary>slidevjs/slidev（1 个）</summary>
 
 - [slidev](slidev/AGENTS.md)
@@ -788,6 +806,13 @@
 
 - [data-storytelling](data-storytelling/AGENTS.md)
 - [openapi-spec-generation](openapi-spec-generation/AGENTS.md)
+
+</details>
+
+<details>
+<summary>yang0/handraw-style（1 个）</summary>
+
+- [handdraw-style-prompter](handdraw-style-prompter/AGENTS.md)
 
 </details>
 
