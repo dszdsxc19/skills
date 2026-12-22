@@ -47,12 +47,19 @@
 
 每个技能进入对应 `AGENTS.md` 查看安装命令。固定提交用于恢复已核对的版本；更新时先确认来源和本机定制。历史安装记录缺失的部分条目使用经过内容核对的恢复来源，指针中注明依据。
 
-本次索引包含 263 个第三方技能，按来源折叠展示：
+本次索引包含 271 个第三方技能，按来源折叠展示：
 
 <details>
 <summary>@google/stitch（1 个）</summary>
 
 - [stitch](stitch/AGENTS.md)
+
+</details>
+
+<details>
+<summary>@tobilu/qmd（1 个）</summary>
+
+- [qmd](qmd/AGENTS.md)
 
 </details>
 
@@ -126,9 +133,23 @@
 </details>
 
 <details>
+<summary>arnabbagxd/Brand-building-skills（1 个）</summary>
+
+- [brand-identity](brand-identity/AGENTS.md)
+
+</details>
+
+<details>
 <summary>browser-use/video-use（1 个）</summary>
 
 - [video-use](video-use/AGENTS.md)
+
+</details>
+
+<details>
+<summary>cathrynlavery/diagram-design（1 个）</summary>
+
+- [diagram-design](diagram-design/AGENTS.md)
 
 </details>
 
@@ -503,11 +524,25 @@
 </details>
 
 <details>
+<summary>imxv/Pretty-mermaid-skills（1 个）</summary>
+
+- [pretty-mermaid](pretty-mermaid/AGENTS.md)
+
+</details>
+
+<details>
 <summary>JimLiu/baoyu-skills（3 个）</summary>
 
 - [baoyu-diagram](baoyu-diagram/AGENTS.md)
 - [baoyu-infographic](baoyu-infographic/AGENTS.md)
 - [baoyu-xhs-images](baoyu-xhs-images/AGENTS.md)
+
+</details>
+
+<details>
+<summary>kaankiziltug/logo-design-skill（1 个）</summary>
+
+- [logo-design](logo-design/AGENTS.md)
 
 </details>
 
@@ -647,6 +682,13 @@
 </details>
 
 <details>
+<summary>rknall/claude-skills（1 个）</summary>
+
+- [svg-logo-designer](svg-logo-designer/AGENTS.md)
+
+</details>
+
+<details>
 <summary>Ruphiller/whistle-config（1 个）</summary>
 
 - [whistle-config](whistle-config/AGENTS.md)
@@ -657,6 +699,13 @@
 <summary>slidevjs/slidev（1 个）</summary>
 
 - [slidev](slidev/AGENTS.md)
+
+</details>
+
+<details>
+<summary>SpillwaveSolutions/design-doc-mermaid（1 个）</summary>
+
+- [design-doc-mermaid](design-doc-mermaid/AGENTS.md)
 
 </details>
 
@@ -686,6 +735,13 @@
 <summary>vercel-labs/skills（1 个）</summary>
 
 - [find-skills](find-skills/AGENTS.md)
+
+</details>
+
+<details>
+<summary>Vincentwei1021/video-shotcraft（1 个）</summary>
+
+- [video-shotcraft](video-shotcraft/AGENTS.md)
 
 </details>
 
