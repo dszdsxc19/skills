@@ -28,6 +28,7 @@
 | [local-project-notes](local-project-notes/SKILL.md) | 将开发方案与交接文档保存在项目 `.local-notes/`，通过 Git 本地 exclude 排除提交，支持跨会话查找与续作。 |
 | [migrate-postman-to-bruno](migrate-postman-to-bruno/SKILL.md) | 将 Postman 桌面工作区迁移为原生 Bruno collections。 |
 | [miniature-explainer-video](miniature-explainer-video/SKILL.md) | 用 Blender 和 Python 制作微缩三维科普动画，包含分镜、人物与道具动作、图文、旁白、配乐和拟音，交付 MP4 与可编辑工程。 |
+| [orca-scheduler](orca-scheduler/SKILL.md) | 在 Orca 工作区安排一次性提醒、周期巡检和满足条件后自动停用的跟进任务，核对执行环境和运行结果。 |
 | [promptfoo-mastra-workflow-api](promptfoo-mastra-workflow-api/SKILL.md) | Create or update promptfoo evaluations and red-team tests that call Mastra workflow APIs over native HTTP/HTTPS. Use when Codex needs to test a Mastra workflow through `/custom/workflows/:workflowId`, add promptfoo YAML test cases, assert workflow response dat |
 | [raycast-cleanup](raycast-cleanup/SKILL.md) | Audit and trim Raycast command clutter, identify low-value enabled commands and extensions, and provide safe UI paths for disabling commands. Use when the user asks to clean up Raycast, reduce enabled commands, disable AI Chat or Calculator, sync/export Raycas |
 | [reader-first-tech-docs](reader-first-tech-docs/SKILL.md) | 围绕目标读者的问题设计技术文档主阅读路径，并通过附录保留可追溯的关键事实。 |

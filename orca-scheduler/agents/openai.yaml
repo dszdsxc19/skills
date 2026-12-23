@@ -1,0 +1,3 @@
+interface:
+  display_name: "Orca 定时任务"
+  short_description: "在本机 Orca 工作区安排一次提醒、周期巡检和按条件结束的跟进"
