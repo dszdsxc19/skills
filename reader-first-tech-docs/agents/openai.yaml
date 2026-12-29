@@ -1,7 +1,7 @@
 interface:
   display_name: "读者优先技术文档"
-  short_description: "面向目标读者创建、重写并验收清晰易读的专业技术文档"
-  default_prompt: "Use $reader-first-tech-docs to turn this material into a reader-first technical document."
+  short_description: "按读者问题组织技术文档，用同一案例讲清机制的原理、联系和边界"
+  default_prompt: "用 $reader-first-tech-docs 围绕读者的问题组织技术内容，讲解概念时用同一案例说明相关机制如何配合、何时可以替代。"
 
 policy:
   allow_implicit_invocation: true
