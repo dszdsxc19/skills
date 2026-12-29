@@ -1,7 +1,7 @@
 interface:
   display_name: "读者优先写作"
   short_description: "从读者的问题出发，用同一案例讲清不同领域的概念、联系与适用边界"
-  default_prompt: "用 $reader-first-tech-docs 围绕读者的问题组织内容，沿用读者熟悉的例子讲清概念之间的联系，保留关键证据与适用条件。"
+  default_prompt: "用 $reader-first-writing 围绕读者的问题组织内容，沿用读者熟悉的例子讲清概念之间的联系，保留关键证据与适用条件。"
 
 policy:
   allow_implicit_invocation: true

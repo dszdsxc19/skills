@@ -32,7 +32,7 @@
 | [orca-scheduler](orca-scheduler/SKILL.md) | 在 Orca 工作区安排一次性提醒、周期巡检和满足条件后自动停用的跟进任务，核对执行环境和运行结果。 |
 | [promptfoo-mastra-workflow-api](promptfoo-mastra-workflow-api/SKILL.md) | Create or update promptfoo evaluations and red-team tests that call Mastra workflow APIs over native HTTP/HTTPS. Use when Codex needs to test a Mastra workflow through `/custom/workflows/:workflowId`, add promptfoo YAML test cases, assert workflow response dat |
 | [raycast-cleanup](raycast-cleanup/SKILL.md) | Audit and trim Raycast command clutter, identify low-value enabled commands and extensions, and provide safe UI paths for disabling commands. Use when the user asks to clean up Raycast, reduce enabled commands, disable AI Chat or Calculator, sync/export Raycas |
-| [reader-first-tech-docs](reader-first-tech-docs/SKILL.md) | 读者优先写作。围绕读者的问题组织跨领域讲解、知识笔记和专业文档，用同一案例串联概念，保留可追溯的证据。 |
+| [reader-first-writing](reader-first-writing/SKILL.md) | 读者优先写作。围绕读者的问题组织跨领域讲解、知识笔记和专业文档，用同一案例串联概念，保留可追溯的证据。 |
 | [siddhartha-inbox-triage](siddhartha-inbox-triage/SKILL.md) | 为 Siddhartha 知识库筛选和判断 Inbox 笔记去向，不默认改写原文。 |
 | [siddhartha-review](siddhartha-review/SKILL.md) | 为 Siddhartha 知识库生成低负担、先回忆后核对的复习候选。 |
 | [siddhartha-wiki-audit](siddhartha-wiki-audit/SKILL.md) | 审计 Siddhartha wiki 的 metadata、类型边界、连接、索引和重复内容。 |
